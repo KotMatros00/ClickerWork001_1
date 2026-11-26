@@ -44,6 +44,7 @@ public class Timer : MonoBehaviour
     private IEnumerator CountdownTime(float startTime, float countdownInterval)
     {
         float remainingTime = startTime;
+        DisplayTime(startTime, remainingTime);
         WaitForSeconds waitInterval = new WaitForSeconds(countdownInterval);
 
         do

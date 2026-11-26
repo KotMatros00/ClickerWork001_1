@@ -24,6 +24,7 @@ public class GameManager : MonoBehaviour
     public void OnGameEnd()
     {
         StopTimerAndNumberParity();
+        SwitchButtonsToEndGameState();
     }
     public void OnMainMenu()
     {
@@ -50,6 +51,7 @@ public class GameManager : MonoBehaviour
     }
     private void RestartTimerAndNumberParity()
     {
+        _numberParity.ResetAnswerCounters();
         _timer.Restart();
         _numberParity.Restart();
     }

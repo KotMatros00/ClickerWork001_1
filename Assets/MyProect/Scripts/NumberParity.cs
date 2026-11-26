@@ -15,6 +15,11 @@ public class NumberParity : MonoBehaviour
         _number = Random.Range(_lowerBound, _upperBound);
         _view.Display(_number);
     }
+    public void ResetAnswerCounters()
+    {
+        _correctTracker.Reset();
+        _inccorrectTracker.Reset();
+    }
     public void Clear()
     {
         _view.Clear();
@@ -23,15 +28,28 @@ public class NumberParity : MonoBehaviour
     {
         if(_number % 2  == 0)
         {
-            _view.Display(_number);
-        }    
+            
+            _correctTracker.Track();
+        }
+        else
+        {
+            _inccorrectTracker.Track();
+        }
+        Restart();
+
     }
 
     public void OnOddButtonClick()
     {
         if( _number % 2 == 1)
         {
-            _view.Display(_number);
+            
+            _correctTracker.Track();
         }
+        else
+        {
+            _inccorrectTracker.Track();
+        }
+        Restart();
     }
 }

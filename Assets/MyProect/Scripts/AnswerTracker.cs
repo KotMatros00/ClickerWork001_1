@@ -13,6 +13,6 @@ public class AnswerTracker : MonoBehaviour
     }
     public void Track()
     {
-        _view.Display(_counter++);
+        _view.Display(++_counter);
     }
 }
